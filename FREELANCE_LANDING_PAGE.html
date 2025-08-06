@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabriel Diaz | Personal Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+        
+        /* Custom CSS for animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom button hover effect */
+        .btn-hover {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-hover::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+        }
+        
+        .btn-hover:hover::after {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="#home" class="text-xl font-bold text-indigo-600">Gabriel Diaz</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-gray-700 hover:text-indigo-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-indigo-600 font-medium transition">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-indigo-600 font-medium transition">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-indigo-600 font-medium transition">Contact</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:text-indigo-600 hover:bg-gray-100 rounded-md">Home</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-indigo-600 hover:bg-gray-100 rounded-md">About</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-indigo-600 hover:bg-gray-100 rounded-md">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Transform Your Business With <span class="gradient-text">Our Solution</span></h1>
+                    <p class="text-xl text-gray-300 mb-6">The all-in-one platform to streamline your workflow and boost productivity</p>
+                    <div class="flex space-x-4">
+                        <a href="#pricing" class="btn-hover bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium">Get Started</a>
+                        <a href="#features" class="btn-hover bg-white text-indigo-600 border border-indigo-600 px-6 py-3 rounded-lg font-medium">Learn More</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center fade-in delay-1">
+                    <div class="relative w-full max-w-md">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" 
+                             alt="Dashboard Preview" 
+                             class="w-full rounded-xl shadow-2xl border border-gray-200">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12 fade-in">Key Features</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-xl shadow-lg text-white fade-in delay-1 transform hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-bolt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Lightning Fast</h3>
+                    <p class="text-gray-300">Optimized for speed with minimal loading times and instant responses.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl fade-in delay-2">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-indigo-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Secure & Reliable</h3>
+                    <p class="text-gray-600">Enterprise-grade security with 99.9% uptime guarantee.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl fade-in delay-3">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-cogs text-indigo-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Easy Integration</h3>
+                    <p class="text-gray-600">Seamless integration with your existing tools and workflows.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12 fade-in">About Me</h2>
+            
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2 fade-in delay-1">
+                    <h3 class="text-2xl font-semibold text-indigo-600 mb-4">My Story</h3>
+                    <p class="text-gray-600 mb-4">
+                        I'm a passionate web developer with over 5 years of experience creating beautiful, functional websites and applications. My journey in tech started when I built my first website at 16, and I've been hooked ever since.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        I specialize in front-end development with a focus on responsive design and user experience. When I'm not coding, you can find me hiking, reading sci-fi novels, or experimenting with new photography techniques.
+                    </p>
+                    
+                    <div class="mb-8">
+                        <h4 class="text-xl font-semibold text-gray-800 mb-4">Skills</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">HTML/CSS</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">JavaScript</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">React</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">TailwindCSS</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">UI/UX Design</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Responsive Design</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 fade-in delay-2">
+                    <h3 class="text-2xl font-semibold text-indigo-600 mb-4">Experience</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="border-l-2 border-indigo-200 pl-4 relative">
+                            <div class="absolute -left-2 top-0 w-4 h-4 bg-indigo-600 rounded-full"></div>
+                            <h4 class="text-lg font-semibold text-gray-800">Senior Frontend Developer</h4>
+                            <p class="text-gray-500 mb-2">TechSolutions Inc. • 2020 - Present</p>
+                            <p class="text-gray-600">
+                                Lead a team of developers to create responsive web applications. Implemented modern JavaScript frameworks and improved site performance by 40%.
+                            </p>
+                        </div>
+                        
+                        <div class="border-l-2 border-indigo-200 pl-4 relative">
+                            <div class="absolute -left-2 top-0 w-4 h-4 bg-indigo-600 rounded-full"></div>
+                            <h4 class="text-lg font-semibold text-gray-800">Web Designer</h4>
+                            <p class="text-gray-500 mb-2">Creative Agency • 2017 - 2020</p>
+                            <p class="text-gray-600">
+                                Designed and developed websites for various clients, focusing on clean aesthetics and intuitive user interfaces.
+                            </p>
+                        </div>
+                        
+                        <div class="border-l-2 border-indigo-200 pl-4 relative">
+                            <div class="absolute -left-2 top-0 w-4 h-4 bg-indigo-600 rounded-full"></div>
+                            <h4 class="text-lg font-semibold text-gray-800">Freelance Developer</h4>
+                            <p class="text-gray-500 mb-2">2015 - 2017</p>
+                            <p class="text-gray-600">
+                                Worked with small businesses to establish their online presence through custom websites and e-commerce solutions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12 fade-in">Simple, Transparent Pricing</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-xl border-0 fade-in delay-1 transform hover:scale-105 transition duration-300">
+                    <h3 class="text-xl font-semibold mb-2">Starter</h3>
+                    <p class="text-gray-500 mb-6">Perfect for individuals</p>
+                    <div class="text-4xl font-bold mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">$19<span class="text-lg text-gray-500">/month</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Basic features</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> 5 projects</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> 1GB storage</li>
+                    </ul>
+                    <a href="#contact" class="btn-hover w-full bg-white text-indigo-600 border border-indigo-600 px-6 py-3 rounded-lg font-medium text-center">Get Started</a>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg border-2 border-indigo-600 relative fade-in">
+                    <div class="absolute top-0 right-0 bg-indigo-600 text-white px-3 py-1 text-sm font-medium rounded-bl-lg">Popular</div>
+                    <h3 class="text-xl font-semibold mb-2">Professional</h3>
+                    <p class="text-gray-600 mb-6">For growing teams</p>
+                    <div class="text-4xl font-bold mb-6">$49<span class="text-lg text-gray-500">/month</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> All basic features</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Unlimited projects</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> 10GB storage</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Priority support</li>
+                    </ul>
+                    <a href="#contact" class="btn-hover w-full bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium text-center">Get Started</a>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-md border border-gray-200 fade-in delay-2">
+                    <h3 class="text-xl font-semibold mb-2">Enterprise</h3>
+                    <p class="text-gray-600 mb-6">For large organizations</p>
+                    <div class="text-4xl font-bold mb-6">$99<span class="text-lg text-gray-500">/month</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> All professional features</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Unlimited storage</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Dedicated account manager</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Custom integrations</li>
+                    </ul>
+                    <a href="#contact" class="btn-hover w-full bg-white text-indigo-600 border border-indigo-600 px-6 py-3 rounded-lg font-medium text-center">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12 fade-in">Get In Touch</h2>
+            
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden fade-in delay-1">
+                <div class="md:flex">
+                    <div class="md:w-1/2 bg-gradient-to-br from-gray-900 to-gray-800 text-white p-8">
+                        <h3 class="text-2xl font-semibold mb-4 gradient-text">Contact Information</h3>
+                        <p class="mb-6">Feel free to reach out if you're looking for a developer, have a question, or just want to connect.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-indigo-300 mr-4 text-xl"></i>
+                                <span>gabrielbdiaz19@gmail.com</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-indigo-300 mr-4 text-xl"></i>
+                                <span>63+ 995 0725 819</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-indigo-300 mr-4 text-xl"></i>
+                                <span>Philippines</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="text-xl font-semibold mb-4">Follow Me</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center hover:bg-indigo-400 transition">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center hover:bg-indigo-400 transition">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center hover:bg-indigo-400 transition">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center hover:bg-indigo-400 transition">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2 p-8">
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">Name</label>
+                                <input type="text" id="name" name="name" required  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                                <input type="email" id="email" name="email" required  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                                <textarea id="message" name="message" rows="4" required  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-hover w-full bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 transition">
+                                Send Message
+                            </button>
+                        </form>
+                        
+                        <div id="form-success" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-lg">
+                            Message sent successfully! I'll get back to you soon.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <a href="#home" class="text-xl font-bold text-white">ProductName</a>
+                    <p class="text-gray-400 mt-2">The complete solution for your business needs</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-linkedin-in text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400">
+                <p>&copy; 2023 Gabriel Diaz. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+        
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate form submission
+            const successMessage = document.getElementById('form-success');
+            successMessage.classList.remove('hidden');
+            this.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+            }, 5000);
+        });
+        
+        // Add fade-in animation when elements come into view
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeIn');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
